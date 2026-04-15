@@ -1,0 +1,719 @@
+/* ─── Social Pulse — Premium Dashboard Theme ─────────────────────────────── */
+/* Dark glassmorphism + animated neon accents + micro-interactions           */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ─── Root Variables ──────────────────────────────────────────────────────── */
+:root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #0f1520;
+    --bg-card: rgba(15, 21, 35, 0.80);
+    --bg-card-hover: rgba(20, 28, 50, 0.92);
+    --bg-card-solid: #111827;
+    --border-glass: rgba(255, 255, 255, 0.06);
+    --border-glass-hover: rgba(124, 77, 255, 0.25);
+    --text-primary: #F0F2F5;
+    --text-secondary: #8892A4;
+    --text-muted: #5A6377;
+    --accent-purple: #7C4DFF;
+    --accent-blue: #448AFF;
+    --accent-cyan: #00BCD4;
+    --accent-green: #00E396;
+    --accent-red: #FF4560;
+    --accent-yellow: #FEB019;
+    --accent-pink: #F50057;
+    --gradient-primary: linear-gradient(135deg, #7C4DFF 0%, #448AFF 50%, #00BCD4 100%);
+    --gradient-warm: linear-gradient(135deg, #FF6B6B 0%, #FF4560 50%, #F50057 100%);
+    --gradient-success: linear-gradient(135deg, #00E396 0%, #00BFA5 100%);
+    --gradient-glow: linear-gradient(135deg, rgba(124, 77, 255, 0.12), rgba(68, 138, 255, 0.10), rgba(0, 188, 212, 0.08));
+    --gradient-mesh: radial-gradient(ellipse at 20% 50%, rgba(124, 77, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 188, 212, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(255, 69, 96, 0.04) 0%, transparent 50%);
+    --shadow-glow: 0 0 40px rgba(124, 77, 255, 0.12);
+    --shadow-glow-strong: 0 0 60px rgba(124, 77, 255, 0.20);
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
+    --shadow-card-hover: 0 8px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Global Overrides ────────────────────────────────────────────────────── */
+.stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background: var(--bg-primary) !important;
+    background-image: var(--gradient-mesh) !important;
+}
+
+/* Main container */
+.main .block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1440px !important;
+}
+
+/* Remove default streamlit spacing */
+.stApp>header {
+    background: transparent !important;
+}
+
+/* ─── Dashboard Header ────────────────────────────────────────────────────── */
+.dashboard-header {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.5rem 1.8rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: headerFadeIn 0.8s ease-out;
+}
+
+/* Animated gradient border on top */
+.dashboard-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    background-size: 200% 100%;
+    animation: gradientShift 4s ease infinite;
+}
+
+/* Floating glow orb */
+.dashboard-header::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(124, 77, 255, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatOrb 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.dashboard-header h1 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    font-size: 2.4rem;
+    margin: 0;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.dashboard-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0.6rem 0 0 0;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* ─── Metric Cards ────────────────────────────────────────────────────────── */
+.metric-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.4rem 1.1rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    animation: cardSlideUp 0.6s ease-out both;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: height 0.3s ease;
+}
+
+/* Subtle inner glow on hover */
+.metric-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.metric-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-glow-strong), var(--shadow-card-hover);
+    border-color: var(--border-glass-hover);
+}
+
+.metric-card:hover::before {
+    height: 4px;
+}
+
+.metric-card:hover::after {
+    opacity: 1;
+}
+
+.metric-card .metric-label {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.metric-card .metric-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.02em;
+}
+
+.metric-card .metric-detail {
+    color: var(--text-muted);
+    font-size: 0.73rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* Card accent colors */
+.metric-card.purple::before {
+    background: var(--gradient-primary);
+}
+
+.metric-card.purple::after {
+    background: radial-gradient(ellipse at 50% 0%, rgba(124, 77, 255, 0.06) 0%, transparent 70%);
+}
+
+.metric-card.green::before {
+    background: linear-gradient(90deg, #00E396, #00BFA5);
+}
+
+.metric-card.green::after {
+    background: radial-gradient(ellipse at 50% 0%, rgba(0, 227, 150, 0.06) 0%, transparent 70%);
+}
+
+.metric-card.red::before {
+    background: linear-gradient(90deg, #FF4560, #FF6B6B);
+}
+
+.metric-card.red::after {
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 69, 96, 0.06) 0%, transparent 70%);
+}
+
+.metric-card.blue::before {
+    background: linear-gradient(90deg, #448AFF, #00BCD4);
+}
+
+.metric-card.blue::after {
+    background: radial-gradient(ellipse at 50% 0%, rgba(68, 138, 255, 0.06) 0%, transparent 70%);
+}
+
+.metric-card.yellow::before {
+    background: linear-gradient(90deg, #FEB019, #FFD54F);
+}
+
+.metric-card.yellow::after {
+    background: radial-gradient(ellipse at 50% 0%, rgba(254, 176, 25, 0.06) 0%, transparent 70%);
+}
+
+.metric-card.purple .metric-value {
+    color: #9B7BFF;
+}
+
+.metric-card.green .metric-value {
+    color: #2EFFB0;
+}
+
+.metric-card.red .metric-value {
+    color: #FF6B7A;
+}
+
+.metric-card.blue .metric-value {
+    color: #64A5FF;
+}
+
+.metric-card.yellow .metric-value {
+    color: #FFD54F;
+}
+
+/* Stagger animation for cards */
+.metric-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.metric-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.metric-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.metric-card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.metric-card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+/* ─── Section Headers ─────────────────────────────────────────────────────── */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 2rem 0 1rem;
+    padding: 0;
+}
+
+.section-header .section-icon {
+    font-size: 1.1rem;
+}
+
+.section-header .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+}
+
+.section-header .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-glass), transparent);
+}
+
+/* ─── Chart Container ─────────────────────────────────────────────────────── */
+.chart-container {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    animation: cardFadeIn 0.6s ease-out both;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124, 77, 255, 0.15), rgba(0, 188, 212, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.chart-container:hover {
+    border-color: var(--border-glass-hover);
+    box-shadow: var(--shadow-glow), var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+.chart-container:hover::before {
+    opacity: 1;
+}
+
+.chart-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: -0.01em;
+}
+
+/* ─── Sidebar Styling ─────────────────────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background: var(--bg-secondary) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+section[data-testid="stSidebar"]>div:first-child {
+    padding-top: 0 !important;
+}
+
+section[data-testid="stSidebar"] .stSelectbox label,
+section[data-testid="stSidebar"] .stMultiSelect label,
+section[data-testid="stSidebar"] .stDateInput label {
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.08em !important;
+}
+
+/* Sidebar multiselect tags */
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background: rgba(124, 77, 255, 0.15) !important;
+    border: 1px solid rgba(124, 77, 255, 0.25) !important;
+    border-radius: 6px !important;
+    color: #B8A0FF !important;
+    font-size: 0.75rem !important;
+}
+
+/* ─── Post Cards ──────────────────────────────────────────────────────────── */
+.post-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 0.7rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.post-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+    transition: width 0.3s ease;
+}
+
+.post-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-glass-hover);
+    transform: translateX(3px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.post-card:hover::before {
+    width: 4px;
+}
+
+.post-card .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+}
+
+.post-card .post-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.post-card .post-text {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin: 0.3rem 0;
+}
+
+.post-card .post-engagement {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Apply accent color to left border based on sentiment */
+/* Positive posts */
+.post-card:has(.badge-positive)::before,
+.badge-positive~.badge-positive {
+    background: var(--accent-green);
+}
+
+/* For browsers without :has support — apply via parent context */
+
+/* ─── Badges ──────────────────────────────────────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    gap: 0.3rem;
+}
+
+.badge-positive {
+    background: rgba(0, 227, 150, 0.12);
+    color: #2EFFB0;
+    border: 1px solid rgba(0, 227, 150, 0.2);
+}
+
+.badge-negative {
+    background: rgba(255, 69, 96, 0.12);
+    color: #FF6B7A;
+    border: 1px solid rgba(255, 69, 96, 0.2);
+}
+
+.badge-neutral {
+    background: rgba(254, 176, 25, 0.12);
+    color: #FFD54F;
+    border: 1px solid rgba(254, 176, 25, 0.2);
+}
+
+/* ─── Streamlit Tabs ──────────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 2px;
+    background: rgba(15, 21, 35, 0.6);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.5rem;
+    transition: var(--transition-fast);
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text-primary);
+    background: rgba(124, 77, 255, 0.08);
+}
+
+.stTabs [aria-selected="true"] {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    box-shadow: 0 2px 12px rgba(124, 77, 255, 0.3);
+}
+
+/* ─── Dataframe ───────────────────────────────────────────────────────────── */
+.stDataFrame {
+    border: 1px solid var(--border-glass) !important;
+    border-radius: var(--radius-sm) !important;
+    overflow: hidden;
+}
+
+/* ─── Streamlit Multiselect & Inputs ──────────────────────────────────────── */
+.stMultiSelect>div>div {
+    background: rgba(15, 21, 35, 0.6) !important;
+    border-color: var(--border-glass) !important;
+    border-radius: 8px !important;
+}
+
+.stMultiSelect>div>div:focus-within {
+    border-color: var(--accent-purple) !important;
+    box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15) !important;
+}
+
+/* ─── Section Dividers ────────────────────────────────────────────────────── */
+.section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-glass), transparent);
+    margin: 2rem 0;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(124, 77, 255, 0.25);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 77, 255, 0.45);
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+@keyframes headerFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes floatOrb {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(-15px, 10px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(10px, -15px) scale(0.95);
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────────────────── */
+.animate-in {
+    animation: cardFadeIn 0.5s ease-out forwards;
+}
+
+.glow-text {
+    text-shadow: 0 0 20px rgba(124, 77, 255, 0.4);
+}
+
+/* ─── Streamlit Element Overrides ─────────────────────────────────────────── */
+/* Expander */
+.streamlit-expanderHeader {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Warning message */
+.stAlert {
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Streamlit spinner */
+.stSpinner>div {
+    border-top-color: var(--accent-purple) !important;
+}
+
+/* Hide default streamlit watermark */
+.viewerBadge_container__r5tak {
+    display: none !important;
+}
+
+/* Footer link styles */
+footer {
+    visibility: hidden;
+}
+
+/* ─── Responsive Adjustments ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .dashboard-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .metric-card .metric-value {
+        font-size: 1.4rem;
+    }
+
+    .chart-container {
+        padding: 1rem;
+    }
+
+    .post-card .post-meta {
+        gap: 0.5rem;
+    }
+}
